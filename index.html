@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ha"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>SK MUSIC PLAYER</title>
+<style>
+:root{--bg:#0d1421;--panel:#182438;--panel2:#22324b;--blue:#ff008c;--cyan:#ff2da0;--muted:#9ba9bd;--white:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,system-ui,sans-serif}.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:85px;background:linear-gradient(180deg,#282b55 0,#0d1020 500px)}
+header{padding:22px 20px 17px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#ff008c,#ff4db2);display:grid;place-items:center;color:#06111f;font-weight:900;font-size:19px}.brand b{display:block;font-size:16px;letter-spacing:1px}.brand small{font-size:10px;color:#9bb1cb;letter-spacing:2px}.offline{font-size:11px;color:#6ce4d7;border:1px solid #27665f;border-radius:20px;padding:7px 10px}
+.page{display:none;padding:10px 20px 24px}.page.active{display:block}h1{font-size:25px;margin:8px 0 6px}h2{font-size:19px;margin:12px 0}p.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 20px}
+.search{width:100%;border:1px solid #2b3c55;background:#111c2d;color:white;border-radius:14px;padding:14px;font-size:14px;margin:10px 0 17px;outline:none}.search:focus{border-color:var(--blue)}
+.quick{display:flex;gap:10px;margin:14px 0 22px}.btn{border:0;border-radius:13px;padding:13px 15px;font-weight:bold;cursor:pointer}.primary{background:linear-gradient(110deg,#3188ff,#25d5c8);color:#061321;flex:1}.secondary{background:#22324b;color:white;border:1px solid #344864}
+.section{display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px}.section b{font-size:15px}.section span{font-size:12px;color:var(--muted)}
+.track{display:flex;align-items:center;gap:12px;background:#172438;border:1px solid #263951;padding:10px;border-radius:14px;margin:8px 0;cursor:pointer}.track.selected{border-color:#ff168f;background:#2b1d3c}.art{width:46px;height:46px;border-radius:11px;background:linear-gradient(140deg,#2d80e8,#1fc4bd);display:grid;place-items:center;font-size:22px;color:#071321;flex-shrink:0}.track .info{flex:1;min-width:0}.track b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track small{color:var(--muted);font-size:11px}.heart{border:0;background:none;color:#9ba9bd;font-size:20px}.heart.on{color:#ff7295}
+.empty{text-align:center;color:var(--muted);background:#172438;border-radius:15px;padding:25px 14px;font-size:13px;line-height:1.6}
+.feature{background:linear-gradient(135deg,#30234d,#172038);border:1px solid #345274;border-radius:20px;padding:20px;text-align:center;margin:20px 0}.feature .disc{width:180px;height:180px;border-radius:50%;margin:5px auto 18px;background:linear-gradient(#10182799,#101827aa),url(home_photo.jpg) center/cover;display:grid;place-items:center;box-shadow:0 12px 35px #0007;border:4px solid #ff168f}.feature .disc span{font-size:35px}.feature h2{margin:5px 0}.feature small{color:var(--muted)}
+.progress{width:100%;accent-color:#ff168f;margin:12px 0}.times{display:flex;justify-content:space-between;color:#a9b8ca;font-size:11px}.controls{display:flex;align-items:center;justify-content:center;gap:28px;margin:15px 0}.control{border:0;background:none;color:white;font-size:25px;cursor:pointer}.play{width:60px;height:60px;border-radius:50%;border:0;background:linear-gradient(135deg,#ff008c,#ff4db2);font-size:23px;color:#061321;cursor:pointer}.tools{display:flex;justify-content:space-around}.tools button{border:0;background:none;color:#aab9cd;font-size:12px;padding:8px}.tools button.on{color:#28d8cc}
+.setting{display:flex;justify-content:space-between;align-items:center;background:#172438;padding:15px;border-radius:13px;margin:9px 0;font-size:14px}.setting small{display:block;color:var(--muted);margin-top:4px}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#111c2c;border-top:1px solid #2a3b53;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}.nav{border:0;background:none;color:#91a2b9;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:60px}.nav strong{font-size:20px;font-weight:400}.nav.active{color:#ff168f}
+#file{display:block;width:100%;min-height:48px;margin:0;border:1px solid #344864;border-radius:13px;padding:10px;background:#22324b;color:#fff;font-size:13px}.file-label{display:block;color:#fff;font-weight:bold;margin:0 0 10px}.footer{text-align:center;color:#65758d;font-size:10px;margin:25px 0 10px;letter-spacing:1px}
+</style></head><body><div class="app">
+<header><div class="brand"><div class="logo">SK</div><div><b>SK MUSIC PLAYER</b><small>YOUR MUSIC • YOUR WAY</small></div></div><span class="offline">● OFFLINE</span></header>
+<div id="welcome" style="position:fixed;inset:0;z-index:20;background:linear-gradient(160deg,#292c58,#080b16);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center">
+<div style="width:100px;height:100px;border-radius:28px;background:#ff008c;color:white;display:grid;place-items:center;font-size:48px;margin-bottom:22px">♫</div>
+<h1 style="font-size:27px;letter-spacing:1px">SK MUSIC PLAYER</h1><p style="color:#b8bfd0;line-height:1.7;max-width:320px">Barka da zuwa. Ka ba app izinin shiga waƙoƙin wayarka domin ya nuna su duka a cikin player.</p>
+<button id="allowMusic" class="btn primary" style="width:100%;max-width:300px;margin-top:18px">ALLOW PHONE MUSIC</button>
+<small style="color:#8993a9;margin-top:14px">Za a nemi izinin kiɗa ne kawai.</small></div>
+<main>
+<section class="page active" id="home"><h1>Kiɗa</h1><p class="sub">Sannu da zuwa. Saurari waƙoƙinka a ko'ina.</p>
+<div class="quick"><button class="btn secondary" id="goPlayer">▶ Yanzu</button><button class="btn secondary" id="rescan">⟳ Scan</button></div><div style="height:110px;border-radius:18px;background:linear-gradient(90deg,#11182766,#11182799),url(home_photo.jpg) center 35%/cover;border:1px solid #ff168f;margin:0 0 16px;display:flex;align-items:end;padding:13px;font-weight:bold;letter-spacing:1px">SK MUSIC • YOUR LIBRARY</div><label class="file-label" for="file">＋ Ɗora waƙoƙi daga wayarka</label><input id="file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus,.3gp" multiple>
+<input class="search" id="search" placeholder="⌕  Nemo waƙa...">
+<div class="section"><b>Waƙoƙin wayata</b><span id="count">0 waƙa</span></div><div id="fileStatus" class="empty" style="display:none;margin:10px 0;padding:12px"></div><div id="library"></div><div class="footer">SK KHALEED STUDIO</div></section>
+<section class="page" id="player"><h1>Mai kunna kiɗa</h1><p class="sub">Waƙar da kake sauraro yanzu</p>
+<div class="feature" style="background:linear-gradient(#0b102055,#0b1020dd),url(player_photo.jpg) center/cover"><div class="disc"><span>♫</span></div><h2 id="nowTitle">Ba a zaɓi waƙa ba</h2><small id="nowSub">SK MUSIC PLAYER</small>
+<div class="times"><span id="elapsed">0:00</span><span id="total">0:00</span></div><input class="progress" id="progress" type="range" min="0" max="1000" value="0">
+<div class="controls"><button class="control" id="prev">⏮</button><button class="play" id="play">▶</button><button class="control" id="next">⏭</button></div>
+<div class="tools"><button id="shuffle">🔀 Shuffle</button><button id="repeat">🔁 Repeat</button><button id="vol">🔊 Volume</button></div></div>
+<p class="sub" style="text-align:center">Zaɓi waƙa daga shafin Kiɗa domin kunnawa.</p></section>
+<section class="page" id="favorites"><h1>Waƙoƙin da na fi so</h1><p class="sub">Waƙoƙin da ka saka a Favorites.</p><div id="favList"></div></section>
+<section class="page" id="settings"><h1>Saituna</h1><p class="sub">Saitunan SK MUSIC PLAYER.</p>
+<div class="setting"><div>Game da app<small>SK MUSIC PLAYER • Version 1.0</small></div><span>ℹ</span></div>
+<div class="setting"><div>Yanayin aiki<small>Waƙoƙin da ka zaɓa suna aiki offline</small></div><span>●</span></div>
+<div class="setting"><div>Mai ƙirƙira<small>SK KHALEED STUDIO</small></div><span>SK</span></div>
+<button class="btn secondary" id="clear" style="width:100%;margin-top:12px">Share jerin waƙoƙi</button></section>
+</main>
+<nav class="bottom"><button class="nav active" data-page="home"><strong>⌂</strong>Kiɗa</button><button class="nav" data-page="player"><strong>♫</strong>Mai kunnawa</button><button class="nav" data-page="favorites"><strong>♥</strong>Favorites</button><button class="nav" data-page="settings"><strong>⚙</strong>Saituna</button></nav>
+<audio id="audio"></audio></div>
+<script>
+const $=id=>document.getElementById(id),audio=$('audio');let songs=[],current=-1,shuffle=false,repeat=false,favs=new Set();
+const fmt=n=>!isFinite(n)?'0:00':Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+function page(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name))}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>page(b.dataset.page));$('goPlayer').onclick=()=>page('player');
+$('allowMusic').onclick=()=>{if(window.SKMusic){$('allowMusic').textContent='ANA NEMAN IZINI...';window.SKMusic.requestPermissionAndScan()}else{alert('Wannan sigar tana buƙatar Android app na SK MUSIC PLAYER.')}};
+$('rescan').onclick=()=>{if(window.SKMusic)window.SKMusic.scanAgain()};
+window.onDeviceSongs=function(raw){try{const found=JSON.parse(raw);songs.forEach(s=>{if(s.url&&s.url.startsWith('blob:'))URL.revokeObjectURL(s.url)});songs=found.map(x=>({name:x.name||'Waƙa',artist:x.artist||'Unknown',url:x.url,duration:x.duration||0}));current=-1;audio.pause();audio.removeAttribute('src');$('nowTitle').textContent='Zaɓi waƙa';$('play').textContent='▶';$('welcome').style.display='none';$('fileStatus').style.display='block';$('fileStatus').textContent=songs.length?songs.length+' waƙa an samo daga wayarka.':'Ba a samu waƙa ba a ajiyar wayarka.';render()}catch(e){$('fileStatus').style.display='block';$('fileStatus').textContent='An samu matsala wajen karanta jerin waƙoƙi.'}};
+window.onMusicPermissionDenied=function(){$('allowMusic').textContent='SAKE NEMAN IZINI'};
+function play(i){if(i<0||i>=songs.length)return;current=i;audio.src=songs[i].url;audio.play().then(()=>$('play').textContent='Ⅱ').catch(()=>{});$('nowTitle').textContent=songs[i].name;$('nowSub').textContent=(songs[i].artist||'SK MUSIC PLAYER');render()}
+function makeTrack(s,i){let row=document.createElement('div');row.className='track'+(i===current?' selected':'');row.innerHTML='<div class="art">♫</div><div class="info"><b></b><small>Waƙar wayarka</small></div><button class="heart"></button>';row.querySelector('b').textContent=s.name;let h=row.querySelector('.heart');h.textContent=favs.has(i)?'♥':'♡';h.classList.toggle('on',favs.has(i));h.onclick=e=>{e.stopPropagation();favs.has(i)?favs.delete(i):favs.add(i);render()};row.onclick=()=>{play(i);page('player')};return row}
+function render(){let q=$('search').value.toLowerCase();$('count').textContent=songs.length+' waƙa';$('library').innerHTML='';let visible=songs.map((s,i)=>({s,i})).filter(x=>x.s.name.toLowerCase().includes(q));if(!visible.length)$('library').innerHTML='<div class="empty">Babu waƙa tukuna.<br>Danna “Ɗora waƙoƙi” domin zaɓar waƙoƙin wayarka.</div>';visible.forEach(x=>$('library').appendChild(makeTrack(x.s,x.i)));$('favList').innerHTML='';let f=[...favs].filter(i=>songs[i]);if(!f.length)$('favList').innerHTML='<div class="empty">Ba ka saka waƙa a Favorites ba tukuna.</div>';f.forEach(i=>$('favList').appendChild(makeTrack(songs[i],i)))}
+$('file').addEventListener('change',async e=>{
+ const picked=Array.from(e.target.files||[]);
+ const allowed=/\\.(mp3|m4a|aac|wav|ogg|flac|opus|3gp)$/i;
+ const audioFiles=picked.filter(f=>(f.type||'').toLowerCase().startsWith('audio/')||allowed.test(f.name||''));
+ const status=$('fileStatus');
+ if(!picked.length){status.style.display='block';status.textContent='Ba a zaɓi fayil ba. Buɗe Files / File Manager, ka zaɓi waƙar MP3 ko M4A.';return}
+ if(!audioFiles.length){status.style.display='block';status.textContent='An zaɓi fayil, amma ba a gane shi a matsayin waƙa ba. Zaɓi MP3, M4A, AAC, WAV, OGG ko FLAC.';return}
+ let added=0;
+ for(const f of audioFiles){
+   try{
+     const url=URL.createObjectURL(f);
+     songs.push({name:(f.name||'Waƙa').replace(/\\.[^.]+$/,''),url});
+     added++;
+   }catch(err){}
+ }
+ status.style.display='block';
+ status.textContent=added+' waƙa an ƙara cikin jerin waƙoƙi.';
+ render();
+ if(current<0&&songs.length)play(0);
+ e.target.value='';
+});
+$('play').onclick=()=>{if(current<0){if(songs.length)play(0);return}if(audio.paused){audio.play();$('play').textContent='Ⅱ'}else{audio.pause();$('play').textContent='▶'}};
+function next(){if(!songs.length)return;play(shuffle?Math.floor(Math.random()*songs.length):(current+1)%songs.length)}$('next').onclick=next;$('prev').onclick=()=>play(current>0?current-1:songs.length-1);
+$('shuffle').onclick=()=>{shuffle=!shuffle;$('shuffle').classList.toggle('on',shuffle)};$('repeat').onclick=()=>{repeat=!repeat;$('repeat').classList.toggle('on',repeat)};$('vol').onclick=()=>{audio.volume=audio.volume>.5?.3:1;$('vol').textContent=audio.volume>.5?'🔊 Volume':'🔉 Volume'};
+$('search').oninput=render;$('clear').onclick=()=>{songs.forEach(s=>URL.revokeObjectURL(s.url));songs=[];favs.clear();current=-1;audio.pause();audio.removeAttribute('src');$('nowTitle').textContent='Ba a zaɓi waƙa ba';$('play').textContent='▶';render()};
+audio.ontimeupdate=()=>{$('elapsed').textContent=fmt(audio.currentTime);$('total').textContent=fmt(audio.duration);if(audio.duration)$('progress').value=audio.currentTime/audio.duration*1000};$('progress').oninput=()=>{if(audio.duration)audio.currentTime=$('progress').value/1000*audio.duration};audio.onended=()=>{if(repeat&&current>=0){audio.currentTime=0;audio.play()}else next()};
+window.addEventListener('load',()=>{if(window.SKMusic&&window.SKMusic.hasPermission())window.SKMusic.scanAgain()});
+</script></body></html>
